@@ -3,270 +3,151 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Cuando la receta la escribe un algoritmo</title>
+<title>Cuando la receta la escribe un algoritmo · IA &amp; Salud Juvenil</title>
+<meta name="description" content="Casi 1 de cada 5 jóvenes le pregunta a una IA por su salud física. Qué dicen los datos, qué riesgos éticos implica y cómo usar estas herramientas con criterio." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cuando la receta la escribe un algoritmo" />
+<meta property="og:description" content="Casi 1 de cada 5 jóvenes le pregunta a una IA por su salud física. Qué dicen los datos y cómo usar estas herramientas con criterio." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#ECEEE6;
-    --card:#FFFFFF;
-    --ink:#1C2321;
-    --muted:#5C665F;
-    --pulse:#B14A3D;
-    --gold:#B5872F;
-    --teal:#3E7F73;
-    --line: rgba(28,35,33,0.14);
-    --radius: 4px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:
-      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--line) 27px, var(--line) 28px),
-      var(--paper);
-    color:var(--ink);
-    font-family:'Inter', system-ui, sans-serif;
-    line-height:1.6;
-  }
-  .wrap{max-width:800px;margin:0 auto;padding:0 22px}
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.11em;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
-  h1,h2,h3{font-family:'Lora', serif; margin:0; color:var(--ink)}
-
-  /* ===== Header ===== */
-  header{
-    border-bottom:1px solid var(--line);
-    padding:22px 0;
-  }
-  .header-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
-  .mark{display:flex; align-items:center; gap:10px}
-  .mark svg{width:30px;height:30px; flex-shrink:0}
-  .mark-text{font-family:'Lora', serif; font-weight:600; font-size:1.02rem}
-  .mark-sub{font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--muted); letter-spacing:0.04em}
-
-  /* ===== Hero ===== */
-  .hero{padding:52px 0 30px}
-  .hero h1{
-    font-size:2.35rem;
-    line-height:1.16;
-    font-weight:600;
-    max-width:11.5em;
-    letter-spacing:-0.01em;
-  }
-  .hero h1 em{color:var(--pulse); font-style:italic}
-  .hero .lead{
-    margin-top:16px;
-    max-width:56ch;
-    font-size:1.03rem;
-    color:var(--muted);
-  }
-
-  /* signature pulse->data line */
-  .pulse-wrap{margin:34px 0 8px; overflow:hidden}
-  .pulse-wrap svg{width:100%; height:auto; display:block}
-  .pulse-path{
-    fill:none;
-    stroke:var(--pulse);
-    stroke-width:2.4;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    stroke-dasharray:900;
-    stroke-dashoffset:900;
-    animation: draw 2.6s ease-out forwards;
-  }
-  .pulse-bits{ fill:var(--gold); opacity:0; animation: fadeIn 0.8s ease forwards 2.1s; }
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-  @keyframes fadeIn{ to{ opacity:0.85; } }
-  @media (prefers-reduced-motion: reduce){
-    .pulse-path{ animation:none; stroke-dashoffset:0; }
-    .pulse-bits{ animation:none; opacity:0.85; }
-  }
-
-  .stamps{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
-  .stamp{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.7rem;
-    letter-spacing:0.05em;
-    border:1px solid var(--ink);
-    border-radius:999px;
-    padding:5px 12px;
-    color:var(--ink);
-    transform:rotate(-1.2deg);
-  }
-  .stamp:nth-child(2){transform:rotate(0.8deg)}
-  .stamp:nth-child(3){transform:rotate(-0.5deg)}
-
-  /* ===== Sections generic ===== */
-  section{padding:44px 0; border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:none}
-  .sec-label{display:flex; align-items:baseline; gap:10px; margin-bottom:18px}
-  .sec-num{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--pulse)}
-  section h2{font-size:1.5rem; font-weight:600}
-  .sec-intro{color:var(--muted); max-width:58ch; margin-top:8px; font-size:0.98rem}
-
-  /* ===== Autonomy vs Heteronomy ===== */
-  .duel{
-    display:grid; grid-template-columns:1fr; gap:0;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    margin-top:24px;
-  }
-  .duel-card{background:var(--card); padding:22px}
-  .duel-card + .duel-card{border-top:1px solid var(--line)}
-  .duel-tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.68rem;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    display:inline-block;
-    padding:3px 9px;
-    border-radius:3px;
-    margin-bottom:10px;
-  }
-  .duel-tag.human{color:var(--teal); background:rgba(62,127,115,0.1)}
-  .duel-tag.algo{color:var(--gold); background:rgba(181,135,47,0.12)}
-  .duel-card h3{font-size:1.08rem; font-weight:600; margin-bottom:6px}
-  .duel-card p{margin:0; font-size:0.94rem; color:var(--muted)}
-  @media(min-width:640px){
-    .duel{grid-template-columns:1fr 1fr}
-    .duel-card + .duel-card{border-top:none; border-left:1px solid var(--line)}
-  }
-
-  /* ===== Alert / bias ===== */
-  .alert-box{
-    background:var(--card);
-    border-left:3px solid var(--pulse);
-    border-radius:0 var(--radius) var(--radius) 0;
-    padding:20px 22px;
-    margin-top:22px;
-  }
-  .alert-list{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:12px}
-  .alert-list li{
-    display:flex; gap:10px; font-size:0.94rem; color:var(--ink);
-  }
-  .alert-list li::before{
-    content:"";
-    width:6px; height:6px; border-radius:50%;
-    background:var(--pulse);
-    margin-top:8px; flex-shrink:0;
-  }
-  blockquote{
-    font-family:'Lora', serif;
-    font-style:italic;
-    font-size:1.02rem;
-    color:var(--ink);
-    border-left:2px solid var(--gold);
-    padding-left:16px;
-    margin:20px 0 0;
-  }
-  blockquote cite{
-    display:block;
-    font-family:'JetBrains Mono', monospace;
-    font-style:normal;
-    font-size:0.7rem;
-    color:var(--muted);
-    margin-top:8px;
-  }
-
-  /* ===== Rx action list ===== */
-  .rx{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:26px 24px 22px;
-    margin-top:22px;
-    position:relative;
-  }
-  .rx-head{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Lora', serif; font-weight:700; font-size:1.3rem;
-    color:var(--teal);
-    border-bottom:2px solid var(--ink);
-    padding-bottom:12px; margin-bottom:16px;
-  }
-  .rx-item{padding:12px 0; border-bottom:1px dashed var(--line)}
-  .rx-item:last-child{border-bottom:none}
-  .rx-item h4{
-    margin:0 0 3px; font-family:'Inter'; font-weight:600; font-size:0.98rem;
-  }
-  .rx-item p{margin:0; font-size:0.92rem; color:var(--muted)}
-
-  .closing{
-    font-family:'Lora', serif;
-    font-style:italic;
-    font-size:1.1rem;
-    margin-top:20px;
-    color:var(--ink);
-  }
-
-  footer{padding:26px 0 40px}
-  footer p{font-size:0.8rem; color:var(--muted); margin:4px 0}
-  footer .refs{font-family:'JetBrains Mono', monospace; font-size:0.68rem}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:ital,wght@0,400..700;1,400..600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 
-  <header>
-    <div class="header-row">
-      <div class="mark">
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="mark" href="index.html">
         <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#1C2321" stroke-width="1.4"/>
-          <path d="M5 17 L11 17 L13.5 9 L17 24 L19.5 17 L27 17" fill="none" stroke="#B14A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 17 L11 17 L13.5 9 L17 24 L19.5 17 L27 17" fill="none" stroke="#A64435" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div>
-          <div class="mark-text">IA &amp; Salud Juvenil</div>
-          <div class="mark-sub">Colegio Pureza de María · 11mo B</div>
-        </div>
-      </div>
+        <span>
+          <span class="mark-text">IA &amp; Salud Juvenil</span><br>
+          <span class="mark-sub">Colegio Pureza de María · 11mo B</span>
+        </span>
+      </a>
       <div class="eyebrow">Informe colaborativo</div>
     </div>
-  </header>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Secciones del sitio">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+      </nav>
+      <span class="nav-hint" aria-hidden="true">→</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
 
   <section class="hero">
     <div class="eyebrow">Ética · Autonomía · Adolescencia</div>
     <h1>Cuando la <em>receta</em> la escribe un algoritmo</h1>
     <p class="lead">
       Cada vez más jóvenes le preguntan a una IA por sus síntomas antes que a un médico.
-      La respuesta llega rápido, pero rara vez viene con el juicio clínico, el contexto
-      o la empatía que una consulta real ofrece — y eso tiene un costo ético que vale la pena entender.
+      La respuesta llega rápido, pero rara vez trae consigo el juicio clínico, el contexto
+      o la empatía de una consulta real — y eso tiene un costo ético que vale la pena entender.
     </p>
 
     <div class="pulse-wrap" aria-hidden="true">
       <svg viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
-        <path class="pulse-path" d="M0,30 L110,30 L130,8 L150,52 L170,30 L230,30 L245,20 L260,40 L275,30 L340,30" />
-        <g class="pulse-bits" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="3">
-          <text x="360" y="35">01001</text>
-          <text x="450" y="35">10110</text>
-          <text x="540" y="35">00101</text>
-          <text x="630" y="35">11010</text>
+        <defs>
+          <filter id="ecgGlow" x="-10%" y="-120%" width="120%" height="340%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/>
+            <feComponentTransfer in="b" result="soft"><feFuncA type="linear" slope="0.42"/></feComponentTransfer>
+            <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="dotGlow" x="-400%" y="-400%" width="900%" height="900%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/>
+            <feComponentTransfer in="b" result="soft"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+            <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path id="ecgTrack" class="ecg-ghost"
+              d="M0,30 L20,30 L30,30 Q38,19 46,30 L64,30 L68,35 L74,6 L80,46 L85,30 L100,30 Q113,15 126,30 L170,30 L180,30 Q188,19 196,30 L214,30 L218,35 L224,6 L230,46 L235,30 L250,30 Q263,15 276,30 L348,30" />
+        <path class="ecg-live" pathLength="1000" filter="url(#ecgGlow)"
+              d="M0,30 L20,30 L30,30 Q38,19 46,30 L64,30 L68,35 L74,6 L80,46 L85,30 L100,30 Q113,15 126,30 L170,30 L180,30 Q188,19 196,30 L214,30 L218,35 L224,6 L230,46 L235,30 L250,30 Q263,15 276,30 L348,30" />
+        <g class="ecg-dot" opacity="0" filter="url(#dotGlow)">
+          <circle class="halo" r="7.5" cx="0" cy="0"/>
+          <circle class="core" r="3.1" cx="0" cy="0"/>
+        </g>
+        <g font-family="Space Mono, ui-monospace, monospace" font-size="13" letter-spacing="3">
+          <text class="bit" style="--i:0" x="360" y="35">01001</text>
+          <text class="bit" style="--i:1" x="450" y="35">10110</text>
+          <text class="bit" style="--i:2" x="540" y="35">00101</text>
+          <text class="bit" style="--i:3" x="630" y="35">11010</text>
         </g>
       </svg>
     </div>
+  </section>
 
-    <div class="stamps">
-      <span class="stamp">OMS · 2024</span>
-      <span class="stamp">UNESCO · 2022</span>
-      <span class="stamp">ONU Mujeres · 2024</span>
+  <section id="cifras">
+    <div class="sec-label">
+      <span class="sec-num">01</span>
+      <h2>Tres cifras que abren el problema</h2>
     </div>
+    <p class="sec-intro">
+      Sobre una muestra de 1.009 adolescentes y jóvenes. El porcentaje que usa IA no es el
+      dato alarmante: lo es la confianza que deposita en ella y la soledad con que lo hace.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-num" data-count="18.03" data-decimals="2" data-suffix="%">0%</span>
+        <p class="stat-label">Usa herramientas de IA para orientarse sobre su salud física.</p>
+        <p class="stat-note">n = 182 de 1.009</p>
+      </div>
+      <div class="stat gold">
+        <span class="stat-num" data-count="92" data-suffix="%">0%</span>
+        <p class="stat-label">De quienes la consultan considera que las recomendaciones son «útiles».</p>
+        <p class="stat-note">credibilidad acrítica</p>
+      </div>
+      <div class="stat teal">
+        <span class="stat-num" data-count="63.3" data-decimals="1" data-suffix="%">0%</span>
+        <p class="stat-label">Lo hace en total aislamiento: sin decírselo a sus padres ni a un profesional.</p>
+        <p class="stat-note">sin supervisión</p>
+      </div>
+    </div>
+
+    <div class="chart-box" data-chart="dots">
+      <p class="chart-title">Cada punto es una persona de la muestra</p>
+      <p class="chart-sub">1.009 adolescentes y jóvenes. Los 182 marcados en rojo consultan su salud física con una IA.</p>
+      <div class="chart-canvas"></div>
+      <div class="legend">
+        <span><i style="background:var(--pulse)"></i> Consultan su salud con IA — 182</span>
+        <span><i style="background:rgba(28,35,33,.22)"></i> No la consultan — 827</span>
+      </div>
+    </div>
+
+    <p style="margin-top:24px">
+      Un 18 % suena a minoría. Pero de ese grupo, más de nueve de cada diez dan por buena la
+      respuesta, y casi dos tercios no la contrastan con nadie. Ahí es donde una herramienta
+      de consulta se convierte, en la práctica, en una autoridad médica sin credenciales.
+    </p>
+
+    <p style="margin-top:14px">
+        <a href="datos.html">Ver los datos completos, con gráficos interactivos →</a>
+    </p>
   </section>
 
   <section id="autonomia">
     <div class="sec-label">
-      <span class="sec-num">01</span>
+      <span class="sec-num">02</span>
       <h2>De pensar por vos misma, a que otro piense por vos</h2>
     </div>
     <p class="sec-intro">
-      Usar la IA como guía es distinto a dejar que reemplace tu criterio. La diferencia
-      entre esas dos cosas es, en el fondo, una diferencia ética.
+      Usar la IA como guía es distinto a dejar que reemplace tu criterio. La diferencia entre
+      esas dos cosas es, en el fondo, una diferencia ética: es el paso de la
+      <strong>autonomía crítica</strong> a la <strong>heteronomía algorítmica</strong>.
     </p>
 
     <div class="duel">
@@ -278,68 +159,113 @@
       <div class="duel-card">
         <span class="duel-tag algo">Heteronomía algorítmica</span>
         <h3>El algoritmo decide por vos</h3>
-        <p>Aceptás el diagnóstico sin cuestionarlo. El sistema busca patrones estadísticos, no entiende causas médicas reales — y vos dejás de ejercer tu propio juicio.</p>
+        <p>Aceptás el diagnóstico sin cuestionarlo. El sistema busca regularidades estadísticas, no entiende causas médicas reales — y vos dejás de ejercer tu propio juicio.</p>
       </div>
     </div>
+
+    <p style="margin-top:24px">
+      Sustituir la reflexión informada por respuestas automatizadas no es solo un riesgo
+      sanitario. Deteriora el vínculo entre paciente y profesional, y en países con vacíos
+      regulatorios —como los que la CEPAL y el BID (2024) señalan en Centroamérica— deja a
+      los jóvenes especialmente expuestos.
+    </p>
   </section>
 
-  <section id="sesgos">
+  <section id="limites">
     <div class="sec-label">
-      <span class="sec-num">02</span>
-      <h2>Los datos también tienen sesgo</h2>
+      <span class="sec-num">03</span>
+      <h2>Lo que un algoritmo no puede hacer</h2>
     </div>
     <p class="sec-intro">
-      Una IA no inventa sus respuestas de la nada: aprende de los datos con los que fue
-      entrenada. Y si esos datos son desiguales, sus recomendaciones también lo serán.
+      La IA acelera el diagnóstico y reduce el margen de error en manos de profesionales.
+      El problema aparece cuando se la usa sola, sin supervisión clínica.
     </p>
 
     <div class="alert-box">
       <ul class="alert-list">
-        <li>Muchos modelos médicos fueron entrenados usando el cuerpo masculino como referencia, así que diagnostican con menos precisión a las mujeres.</li>
-        <li>Recolectan datos de salud sin consentimiento claro, dejando huellas digitales que pueden usarse para limitar el acceso a servicios.</li>
-        <li>El resultado es una brecha real: recomendaciones tardías, imprecisas o directamente dañinas para jóvenes que ya están en desventaja.</li>
+        <li><p>No evalúa tu <strong>variabilidad biológica individual</strong> ni tu predisposición genética: responde con el promedio de sus datos de entrenamiento.</p></li>
+        <li><p>No ejerce <strong>juicio clínico</strong>. Encuentra correlaciones estadísticas, no causas médicas.</p></li>
+        <li><p>No aporta <strong>empatía</strong> ni escucha. Reduce la salud a números o a estándares estéticos.</p></li>
+        <li><p>No se hace <strong>responsable</strong> de lo que recomienda. Vos cargás con las consecuencias.</p></li>
       </ul>
 
       <blockquote>
         Si los datos de entrada están sesgados, esos sesgos inevitablemente terminan en el diagnóstico.
-        <cite>— Casacuberta, 2024</cite>
+        <cite>— Casacuberta, 2024, p. 35</cite>
       </blockquote>
     </div>
   </section>
 
-  <section id="accion">
+  <section id="seguir">
     <div class="sec-label">
-      <span class="sec-num">03</span>
-      <h2>Qué hacer con esto</h2>
+      <span class="sec-num">04</span>
+      <h2>Seguí leyendo</h2>
     </div>
     <p class="sec-intro">
-      No se trata de dejar de usar la IA, sino de usarla con criterio. Tres cosas que sí funcionan:
+      Cuatro recorridos, cada uno con una idea del informe. Podés empezar por el que quieras.
     </p>
 
-    <div class="rx">
-      <div class="rx-head">℞ Receta para un uso responsable</div>
-      <div class="rx-item">
-        <h4>Alfabetización digital</h4>
-        <p>Aprender a verificar una fuente y a reconocer cuándo una respuesta necesita confirmación profesional. Empieza en el aula, no en el chat.</p>
-      </div>
-      <div class="rx-item">
-        <h4>Marcos éticos y auditoría</h4>
-        <p>Exigir transparencia en las bases de datos y revisión de sesgos, siguiendo lineamientos como los de UNESCO y ONU Mujeres.</p>
-      </div>
-      <div class="rx-item">
-        <h4>Co-diseño con profesionales</h4>
-        <p>La IA apoya el diagnóstico; no reemplaza la empatía ni el juicio clínico. Las mejores soluciones se construyen junto a médicos y comunidades jóvenes.</p>
-      </div>
+    <div class="cards">
+      <a class="card" href="datos.html">
+        <div class="eyebrow">Estadística</div>
+        <h3>Los datos</h3>
+        <p>El estudio sobre 1.009 jóvenes en gráficos que podés explorar: proporción de uso, distribución por edades, histograma, polígono y ojivas.</p>
+        <span class="go">Explorar los gráficos →</span>
+      </a>
+      <a class="card" href="lente.html">
+        <div class="eyebrow">Física + ética</div>
+        <h3>La lente que desenfoca</h3>
+        <p>Nuestra analogía óptica: la IA como lente, el sesgo como dispersión y las malas recomendaciones como aberración cromática. Movés un control y lo ves pasar.</p>
+        <span class="go">Probar el simulador →</span>
+      </a>
+      <a class="card" href="sesgos.html">
+        <div class="eyebrow">Género y dignidad</div>
+        <h3>Sesgos y ética</h3>
+        <p>Por qué muchos modelos médicos diagnostican peor a las mujeres, cómo afecta a la imagen corporal y qué código de ética proponemos.</p>
+        <span class="go">Leer el análisis →</span>
+      </a>
+      <a class="card" href="guia.html">
+        <div class="eyebrow">Práctica</div>
+        <h3>Guía para usarla bien</h3>
+        <p>Un ejercicio para detectar señales de alerta en una respuesta de IA, cinco recomendaciones y una lista de hábitos que podés ir marcando.</p>
+        <span class="go">Hacer el ejercicio →</span>
+      </a>
     </div>
-
-    <p class="closing">Que la tecnología sea herramienta — nunca jefe.</p>
   </section>
 
-  <footer>
-    <p>Esta página resume un informe educativo y no sustituye la consulta médica.</p>
-    <p class="refs">Referencias: OMS · CEPAL/BID · UNESCO · ONU Mujeres · Lanzagorta-Ortega et al. (2022) · Casacuberta (2024)</p>
-  </footer>
+  <div class="cta">
+    <h2>La tecnología, herramienta — nunca jefe</h2>
+    <p>
+      No se trata de dejar de usar la IA, sino de usarla con criterio. Si algo de lo que leíste
+      acá te resultó útil, compartí la página con alguien que consulte su salud en un chat.
+    </p>
+    <div class="btn-row">
+      <a class="btn solid" href="guia.html">Ir a la guía práctica</a>
+      <a class="btn" href="proyecto.html">Conocer el proyecto</a>
+    </div>
+  </div>
 
 </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="disclaimer">
+      <p><strong>Aviso:</strong> esta página resume un informe educativo escolar. No es un servicio médico y no sustituye la consulta con un profesional de la salud.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+    </nav>
+    <p>Proyecto Colaborativo-Integral · Colegio Pureza de María, Managua · 11mo B · 2026</p>
+    <p class="refs">Fuentes: OMS · CEPAL/BID · UNESCO · ONU Mujeres · RAND/JAMA · Lanzagorta-Ortega et al. (2022) · Casacuberta (2024)</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
 </body>
 </html>

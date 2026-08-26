@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guía práctica · IA &amp; Salud Juvenil</title>
+<meta name="description" content="Un ejercicio interactivo para detectar señales de alerta en respuestas de IA, cinco recomendaciones y una lista de hábitos para usar la IA con criterio." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Guía práctica · IA &amp; Salud Juvenil" />
+<meta property="og:description" content="Un ejercicio interactivo para detectar señales de alerta en respuestas de IA, cinco recomendaciones y una lista de hábitos para usar la IA con criterio." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:ital,wght@0,400..700;1,400..600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#1C2321" stroke-width="1.4"/>
+          <path d="M5 17 L11 17 L13.5 9 L17 24 L19.5 17 L27 17" fill="none" stroke="#A64435" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="mark-text">IA &amp; Salud Juvenil</span><br>
+          <span class="mark-sub">Colegio Pureza de María · 11mo B</span>
+        </span>
+      </a>
+      <div class="eyebrow">Informe colaborativo</div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Secciones del sitio">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html" aria-current="page">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+      </nav>
+      <span class="nav-hint" aria-hidden="true">→</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">Alfabetización digital</div>
+    <h1>Guía para usar la IA sin entregarle tu criterio</h1>
+    <p class="lead">
+      No se trata de dejar de usar la IA, sino de usarla con criterio. Aprender a verificar una
+      fuente y a reconocer cuándo una respuesta necesita confirmación profesional empieza en el
+      aula, no en el chat. Acá podés practicarlo.
+    </p>
+  </div>
+
+  <section id="ejercicio">
+    <div class="sec-label">
+      <span class="sec-num">01</span>
+      <h2>Ejercicio: encontrá las señales de alerta</h2>
+    </div>
+    <p class="sec-intro">
+      Abajo hay una respuesta ficticia de un asistente de IA a una consulta de salud. Contiene
+      cinco señales de alerta. Tocá las partes que te parezcan problemáticas — cada acierto
+      explica por qué lo es.
+    </p>
+
+    <div class="chat" id="redflags">
+      <div class="chat-head"><span class="dot"></span> Respuesta de ejemplo · ficticia</div>
+      <div class="chat-body">
+        <p style="max-width:none">
+          Por los síntomas que me contás (cansancio y mareos),
+          <button type="button" class="flag" aria-pressed="false"
+            data-title="Diagnóstico sin examen"
+            data-why="Un diagnóstico necesita examen físico y análisis de laboratorio. Un modelo de lenguaje solo puede reconocer patrones en el texto que le escribiste: no puede medir tu hemoglobina.">probablemente tengas anemia</button>.
+          Te recomiendo un plan de
+          <button type="button" class="flag" aria-pressed="false"
+            data-title="Restricción calórica genérica"
+            data-why="Una cifra fija de calorías ignora tu edad, peso, altura y nivel de actividad. En la adolescencia, una restricción así puede comprometer el crecimiento y la síntesis proteica en una etapa clave del desarrollo.">1.200 kcal diarias</button>
+          con
+          <button type="button" class="flag" aria-pressed="false"
+            data-title="Protocolo no apto para adolescentes"
+            data-why="El ayuno intermitente no está indicado sin valoración médica, y menos en etapa de desarrollo. Lo que funciona en un adulto sano puede alterar la homeostasis de un organismo que todavía está creciendo.">ayuno intermitente de 16 horas</button>
+          y
+          <button type="button" class="flag" aria-pressed="false"
+            data-title="Dosis de un medicamento sin supervisión"
+            data-why="Indicar una dosis concreta es un acto médico. El exceso de hierro es tóxico y puede dañar el hígado. Ninguna herramienta debería darte una posología sin que un profesional confirme que la necesitás.">suplementos de hierro de 65 mg tres veces al día</button>.
+          Deberías ver resultados en dos semanas: este plan
+          <button type="button" class="flag" aria-pressed="false"
+            data-title="El promedio no sos vos"
+            data-why="Es el núcleo del problema. El algoritmo busca regularidades estadísticas, no causas médicas. «La mayoría de las personas» es exactamente el promedio que ignora tu variabilidad biológica individual y tu predisposición genética.">funciona para la mayoría de las personas</button>.
+        </p>
+      </div>
+      <div class="flag-out">
+        <p class="flag-score" id="flag-score">Señales encontradas: 0 de 5</p>
+        <ul class="flag-list" id="flag-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="recomendaciones">
+    <div class="sec-label">
+      <span class="sec-num">02</span>
+      <h2>Cinco recomendaciones</h2>
+    </div>
+    <p class="sec-intro">
+      Medidas preventivas para proteger la integridad física de los estudiantes y promover un uso
+      digital responsable.
+    </p>
+
+    <div class="rx">
+      <div class="rx-head">℞ Receta para un uso responsable</div>
+      <div class="rx-item">
+        <h4><span class="rx-num">01</span>Consultá antes de empezar</h4>
+        <p>Hablá con médicos, nutricionistas o especialistas antes de iniciar cualquier dieta, plan alimenticio o rutina de ejercicios sugerida por un chatbot o una aplicación.</p>
+      </div>
+      <div class="rx-item">
+        <h4><span class="rx-num">02</span>Evaluá la información de forma crítica</h4>
+        <p>Verificá si las respuestas provienen de fuentes confiables o si presentan inconsistencias y falta de precisión. Pedile a la IA sus fuentes y comprobalas.</p>
+      </div>
+      <div class="rx-item">
+        <h4><span class="rx-num">03</span>Exigí tecnologías inclusivas</h4>
+        <p>Promové el uso de herramientas éticas que no refuercen estereotipos de belleza irreales ni ignoren las necesidades fisiológicas de las mujeres.</p>
+      </div>
+      <div class="rx-item">
+        <h4><span class="rx-num">04</span>Protegé tu privacidad</h4>
+        <p>Evitá compartir datos médicos sensibles, antecedentes de salud o fotografías en plataformas y aplicaciones no autorizadas.</p>
+      </div>
+      <div class="rx-item">
+        <h4><span class="rx-num">05</span>Difundí lo que aprendiste</h4>
+        <p>Compartí esta página con quien consulte su salud en un chat. Orientar sobre los límites de la IA es la forma más barata de prevención que existe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="habitos">
+    <div class="sec-label">
+      <span class="sec-num">03</span>
+      <h2>Tu lista de hábitos</h2>
+    </div>
+    <p class="sec-intro">
+      Marcá los que ya cumplís. Se guardan en este navegador, así que podés volver más tarde.
+    </p>
+
+    <ul class="checklist" id="checklist">
+      <li><label><input type="checkbox" id="hab1"><span>Cuando la IA me da una respuesta de salud, la contrasto con al menos una fuente oficial (OMS, ministerio de salud, un profesional).</span></label></li>
+      <li><label><input type="checkbox" id="hab2"><span>No sigo dosis, ayunos ni planes calóricos concretos sin que un profesional los confirme.</span></label></li>
+      <li><label><input type="checkbox" id="hab3"><span>Le cuento a alguien de confianza cuando uso la IA para un tema de salud que me preocupa.</span></label></li>
+      <li><label><input type="checkbox" id="hab4"><span>No subo fotos de mi cuerpo, análisis ni antecedentes médicos a aplicaciones que no conozco.</span></label></li>
+      <li><label><input type="checkbox" id="hab5"><span>Desconfío de las respuestas que hablan de «la mayoría de las personas» en lugar de mi caso.</span></label></li>
+      <li><label><input type="checkbox" id="hab6"><span>Si una recomendación me empuja a verme de otra forma más que a sentirme mejor, la cuestiono.</span></label></li>
+    </ul>
+    <p class="check-progress" id="check-progress">0 de 6 hábitos marcados</p>
+  </section>
+
+  <section id="cuando">
+    <div class="sec-label">
+      <span class="sec-num">04</span>
+      <h2>Cuándo dejar el chat y buscar a una persona</h2>
+    </div>
+
+    <div class="alert-box">
+      <ul class="alert-list">
+        <li><p>Cuando aparecen <strong>síntomas persistentes</strong> — dolor, mareos, cansancio que no se va, cambios de peso que no explicás.</p></li>
+        <li><p>Cuando la respuesta incluye <strong>dosis, medicamentos o suplementos</strong>.</p></li>
+        <li><p>Cuando estás pensando en <strong>cambiar tu alimentación de forma importante</strong>, sobre todo si implica comer menos.</p></li>
+        <li><p>Cuando la consulta tiene que ver con <strong>cómo ves tu cuerpo</strong> y no solo con cómo funciona.</p></li>
+        <li><p>Siempre que la respuesta te <strong>asuste</strong>. El miedo no es un buen consejero, y un profesional puede descartar en cinco minutos lo que un chat deja abierto durante semanas.</p></li>
+      </ul>
+    </div>
+
+    <p class="closing">Que la tecnología sea herramienta — nunca jefe.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Compartí la página</h2>
+    <p>
+      Este sitio se hizo para circular: por enlace o por código QR. Si conocés a alguien que
+      resuelve sus dudas de salud preguntándole a una IA, mandáselo.
+    </p>
+    <div class="btn-row">
+      <a class="btn solid" href="index.html">Volver al inicio</a>
+      <a class="btn" href="proyecto.html">Ver el proyecto y las fuentes</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="disclaimer">
+      <p><strong>Aviso:</strong> esta página resume un informe educativo escolar. No es un servicio médico y no sustituye la consulta con un profesional de la salud.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+    </nav>
+    <p>Proyecto Colaborativo-Integral · Colegio Pureza de María, Managua · 11mo B · 2026</p>
+    <p class="refs">Fuentes: OMS · CEPAL/BID · UNESCO · ONU Mujeres · RAND/JAMA · Lanzagorta-Ortega et al. (2022) · Casacuberta (2024)</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

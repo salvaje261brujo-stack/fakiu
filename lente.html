@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>La lente que desenfoca · IA &amp; Salud Juvenil</title>
+<meta name="description" content="La analogía óptica del informe, hecha interactiva: la IA como lente, el sesgo como dispersión y las recomendaciones inseguras como aberración cromática." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="La lente que desenfoca · IA &amp; Salud Juvenil" />
+<meta property="og:description" content="La analogía óptica del informe, hecha interactiva: la IA como lente, el sesgo como dispersión y las recomendaciones inseguras como aberración cromática." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:ital,wght@0,400..700;1,400..600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#1C2321" stroke-width="1.4"/>
+          <path d="M5 17 L11 17 L13.5 9 L17 24 L19.5 17 L27 17" fill="none" stroke="#A64435" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="mark-text">IA &amp; Salud Juvenil</span><br>
+          <span class="mark-sub">Colegio Pureza de María · 11mo B</span>
+        </span>
+      </a>
+      <div class="eyebrow">Informe colaborativo</div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Secciones del sitio">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html" aria-current="page">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+      </nav>
+      <span class="nav-hint" aria-hidden="true">→</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">Óptica aplicada a la ética</div>
+    <h1>La lente que desenfoca</h1>
+    <p class="lead">
+      Los principios de la óptica explican bastante bien cómo un algoritmo procesa la
+      información — y dónde se rompe. Si la luz blanca es la diversidad real de los cuerpos
+      jóvenes y la IA es la lente que la atraviesa, entonces el sesgo tiene un nombre físico:
+      <strong>dispersión</strong>. Y su consecuencia también: <strong>aberración cromática</strong>.
+    </p>
+  </div>
+
+  <section id="simulador">
+    <div class="sec-label">
+      <span class="sec-num">01</span>
+      <h2>Movelo vos</h2>
+    </div>
+    <p class="sec-intro">
+      El control regula la calidad y diversidad de los datos con los que se entrenó el modelo.
+      Observá qué le pasa al punto focal — es decir, a la recomendación que recibe la persona.
+    </p>
+
+    <div class="lens-stage" id="lens-stage"></div>
+    <div class="lens-controls">
+      <ul class="lens-legend">
+        <li><i style="background:#F3F0E4;box-shadow:inset 0 0 0 1px rgba(28,35,33,.25)"></i><b>Luz blanca</b><span>La diversidad real de los cuerpos jóvenes que entra al sistema.</span></li>
+        <li><i style="background:rgba(93,150,220,.55)"></i><b>Lente</b><span>El algoritmo de IA que procesa esa información.</span></li>
+        <li><i style="background:rgba(190,78,62,.7)"></i><b>Zona focal</b><span>Donde converge la recomendación. Cuanto más ancha, más desenfocada e insegura.</span></li>
+      </ul>
+      <div class="slider-row">
+        <label for="lens-quality">Calidad y diversidad de los datos de entrenamiento</label>
+        <input type="range" id="lens-quality" min="0" max="100" value="12" step="1"
+               aria-describedby="lens-explain" />
+        <div class="slider-ends">
+          <span>Datos sesgados</span>
+          <span>Datos representativos y auditados</span>
+        </div>
+      </div>
+      <div class="lens-readout" aria-live="polite">
+        <p class="lens-verdict" id="lens-verdict">—</p>
+        <p class="lens-explain" id="lens-explain">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equivalencias">
+    <div class="sec-label">
+      <span class="sec-num">02</span>
+      <h2>Qué representa cada elemento</h2>
+    </div>
+    <p class="sec-intro">
+      La analogía no es decorativa: cada concepto óptico tiene una contraparte exacta en el
+      problema ético que estudiamos.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Correspondencia entre conceptos ópticos y conceptos éticos</caption>
+        <thead>
+          <tr>
+            <th scope="col">En óptica</th>
+            <th scope="col">Qué es</th>
+            <th scope="col">En el problema ético</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="opt">Luz blanca</span></td>
+            <td data-label="Qué es">Radiación visible compuesta por múltiples longitudes de onda, del violeta al rojo.</td>
+            <td data-label="En el problema ético">La amplia diversidad física, metabólica y de desarrollo de la población juvenil.</td>
+          </tr>
+          <tr>
+            <td><span class="opt">Lente / medio óptico</span></td>
+            <td data-label="Qué es">Cuerpo transparente que altera la trayectoria de los rayos al atravesarlo.</td>
+            <td data-label="En el problema ético">El algoritmo de inteligencia artificial que procesa la información.</td>
+          </tr>
+          <tr>
+            <td><span class="opt">Índice de refracción</span></td>
+            <td data-label="Qué es">Cuánto se reduce la velocidad de la luz en un medio: <em>n = c / v</em>.</td>
+            <td data-label="En el problema ético">Las reglas y cálculos matemáticos que guían al programa.</td>
+          </tr>
+          <tr>
+            <td><span class="opt">Dispersión óptica</span></td>
+            <td data-label="Qué es">El índice de refracción varía según la longitud de onda, <em>n(λ)</em>.</td>
+            <td data-label="En el problema ético">El sesgo: el sistema responde desajustado por haber sido entrenado solo con datos estandarizados.</td>
+          </tr>
+          <tr>
+            <td><span class="opt">Aberración cromática</span></td>
+            <td data-label="Qué es">El sistema no logra enfocar todas las longitudes de onda en un único plano focal.</td>
+            <td data-label="En el problema ético">Los errores del algoritmo al emitir planes de ejercicio o dietas poco seguros que dañan la salud del joven.</td>
+          </tr>
+          <tr>
+            <td><span class="opt">Punto focal</span></td>
+            <td data-label="Qué es">Punto donde convergen los rayos tras atravesar la lente.</td>
+            <td data-label="En el problema ético">La recomendación médica precisa, personalizada y segura, donde coinciden la evidencia y la realidad de cada persona.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="correccion">
+    <div class="sec-label">
+      <span class="sec-num">03</span>
+      <h2>Cómo se corrige una aberración</h2>
+    </div>
+    <p class="sec-intro">
+      En óptica, una aberración cromática no se arregla pidiéndole a la luz que cambie: se
+      corrige el sistema de lentes. La analogía se sostiene hasta el final.
+    </p>
+
+    <div class="alert-box">
+      <ul class="alert-list">
+        <li><p><strong>No se corrige culpando al usuario.</strong> La diversidad de los cuerpos no es el error; es el dato de entrada legítimo.</p></li>
+        <li><p><strong>Se corrige cambiando la lente.</strong> Bases de datos médicas con igualdad de género y revisión obligatoria de los algoritmos de salud.</p></li>
+        <li><p><strong>Y se corrige agregando una segunda lente.</strong> En óptica se llama doblete acromático; acá se llama profesional de la salud validando la recomendación.</p></li>
+      </ul>
+    </div>
+
+    <blockquote>
+      Pese a la efectividad analítica de la tecnología, el juicio clínico, el sentido ético y la
+      empatía del acto médico resultan insustituibles.
+      <cite>— Lanzagorta-Ortega et al., 2022</cite>
+    </blockquote>
+  </section>
+
+  <div class="cta">
+    <h2>El sesgo tiene víctimas concretas</h2>
+    <p>La dispersión no afecta a todos por igual. Golpea más fuerte a quienes están peor representados en los datos.</p>
+    <div class="btn-row">
+      <a class="btn solid" href="sesgos.html">Ver quiénes quedan fuera de foco</a>
+      <a class="btn" href="datos.html">Volver a los datos</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="disclaimer">
+      <p><strong>Aviso:</strong> esta página resume un informe educativo escolar. No es un servicio médico y no sustituye la consulta con un profesional de la salud.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+    </nav>
+    <p>Proyecto Colaborativo-Integral · Colegio Pureza de María, Managua · 11mo B · 2026</p>
+    <p class="refs">Fuentes: OMS · CEPAL/BID · UNESCO · ONU Mujeres · RAND/JAMA · Lanzagorta-Ortega et al. (2022) · Casacuberta (2024)</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Los datos · IA &amp; Salud Juvenil</title>
+<meta name="description" content="El estudio sobre 1.009 jóvenes en gráficos interactivos: proporción de uso de IA para salud, distribución por edades, histograma, polígono y ojivas." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Los datos · IA &amp; Salud Juvenil" />
+<meta property="og:description" content="El estudio sobre 1.009 jóvenes en gráficos interactivos: proporción de uso de IA para salud, distribución por edades, histograma, polígono y ojivas." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:ital,wght@0,400..700;1,400..600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#1C2321" stroke-width="1.4"/>
+          <path d="M5 17 L11 17 L13.5 9 L17 24 L19.5 17 L27 17" fill="none" stroke="#A64435" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="mark-text">IA &amp; Salud Juvenil</span><br>
+          <span class="mark-sub">Colegio Pureza de María · 11mo B</span>
+        </span>
+      </a>
+      <div class="eyebrow">Informe colaborativo</div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Secciones del sitio">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html" aria-current="page">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+      </nav>
+      <span class="nav-hint" aria-hidden="true">→</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">Estudio estadístico comparativo</div>
+    <h1>Los datos: 1.009 jóvenes, una minoría que confía demasiado</h1>
+    <p class="lead">
+      Para medir la magnitud del problema tomamos los datos de una investigación cuantitativa
+      publicada por RAND Corporation y <em>JAMA Pediatrics</em> sobre el uso de inteligencia
+      artificial generativa para consultas de salud, con una muestra de 1.009 adolescentes y jóvenes.
+    </p>
+  </div>
+
+  <section id="proporcion">
+    <div class="sec-label">
+      <span class="sec-num">01</span>
+      <h2>Cuántos la usan</h2>
+    </div>
+    <p class="sec-intro">
+      Casi uno de cada cinco. En términos porcentuales es una fracción minoritaria; en términos
+      absolutos son 182 personas tomando decisiones sobre su cuerpo a partir de un chat.
+    </p>
+
+    <div class="chart-box" data-chart="donut">
+      <p class="chart-title">Proporción de uso de IA para consultas de salud en jóvenes</p>
+      <p class="chart-sub">Figura 1 del informe. Muestra: N = 1.009.</p>
+      <div class="chart-canvas" style="max-width:340px;margin:0 auto"></div>
+      <div class="legend">
+        <span><i style="background:var(--pulse)"></i> Utilizan IA para salud — 18,03 % (n = 182)</span>
+        <span><i style="background:var(--line-strong)"></i> No utilizan IA para salud — 81,96 % (n = 827)</span>
+      </div>
+      <p class="chart-note">Fuente: elaboración propia a partir de datos de RAND Corporation / JAMA Pediatrics.</p>
+    </div>
+  </section>
+
+  <section id="confianza">
+    <div class="sec-label">
+      <span class="sec-num">02</span>
+      <h2>El dato que cambia la lectura</h2>
+    </div>
+    <p class="sec-intro">
+      Si solo miráramos el 18 %, concluiríamos que el fenómeno es marginal. La cifra crítica
+      no es cuántos la usan, sino cómo la usan.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat gold">
+        <span class="stat-num" data-count="92" data-suffix="%">0%</span>
+        <p class="stat-label">De quienes consultan la IA considera que las recomendaciones recibidas son «útiles».</p>
+        <p class="stat-note">credibilidad acrítica</p>
+      </div>
+      <div class="stat teal">
+        <span class="stat-num" data-count="63.3" data-decimals="1" data-suffix="%">0%</span>
+        <p class="stat-label">Pide consejos de salud a la IA en total aislamiento, sin informarlo a padres ni a profesionales.</p>
+        <p class="stat-note">sin supervisión</p>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="182">0</span>
+        <p class="stat-label">Jóvenes de la muestra expuestos a sesgos algorítmicos y planes no supervisados.</p>
+        <p class="stat-note">n = 182 de 1.009</p>
+      </div>
+    </div>
+
+    <p style="margin-top:24px">
+      Esa elevada credibilidad acrítica expone a la población a sesgos algorítmicos, dietas
+      desbalanceadas y planes de ejercicio no supervisados, sustituyendo el juicio clínico
+      profesional por respuestas automatizadas que ignoran la variabilidad metabólica individual.
+      La falta de supervisión, además, favorece que los sesgos de género pasen desapercibidos.
+    </p>
+  </section>
+
+  <section id="edades">
+    <div class="sec-label">
+      <span class="sec-num">03</span>
+      <h2>A qué edades ocurre</h2>
+    </div>
+    <p class="sec-intro">
+      Los 1.009 participantes agrupados en 5 intervalos de clase de 12 a 22 años, con amplitud
+      de 2 años. Cambiá la vista para recorrer las cuatro representaciones del informe.
+    </p>
+
+    <div class="chart-box" data-chart="ages">
+      <p class="chart-title">Distribución por intervalos de edad</p>
+      <p class="chart-sub">Figuras 2 y 3 del informe. Pasá el cursor sobre cada punto o barra para ver el valor exacto.</p>
+      <div class="chart-tabs" role="tablist" aria-label="Tipo de gráfico">
+        <button type="button" role="tab" data-view="hist" aria-selected="true">Histograma</button>
+        <button type="button" role="tab" data-view="poly" aria-selected="false">Polígono</button>
+        <button type="button" role="tab" data-view="asc"  aria-selected="false">Ojiva ascendente</button>
+        <button type="button" role="tab" data-view="desc" aria-selected="false">Ojiva descendente</button>
+      </div>
+      <div class="chart-canvas"></div>
+      <p class="chart-caption chart-note"></p>
+    </div>
+
+    <h3>Cómo se lee</h3>
+    <div class="table-scroll">
+      <table class="table-compact">
+        <caption class="sr-only">Distribución de frecuencias por intervalo de edad</caption>
+        <thead>
+          <tr>
+            <th scope="col">Intervalo</th>
+            <th scope="col">Marca de clase</th>
+            <th scope="col">Frecuencia absoluta</th>
+            <th scope="col">Frecuencia relativa</th>
+            <th scope="col">Acumulada ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>12 – 14</td><td data-label="Marca de clase">13</td><td data-label="Frecuencia absoluta">305</td><td data-label="Frecuencia relativa">30,2 %</td><td data-label="Acumulada ↑">305</td></tr>
+          <tr><td>14 – 16</td><td data-label="Marca de clase">15</td><td data-label="Frecuencia absoluta">166</td><td data-label="Frecuencia relativa">16,5 %</td><td data-label="Acumulada ↑">471</td></tr>
+          <tr><td>16 – 18</td><td data-label="Marca de clase">17</td><td data-label="Frecuencia absoluta">171</td><td data-label="Frecuencia relativa">16,9 %</td><td data-label="Acumulada ↑">642</td></tr>
+          <tr><td>18 – 20</td><td data-label="Marca de clase">19</td><td data-label="Frecuencia absoluta">185</td><td data-label="Frecuencia relativa">18,3 %</td><td data-label="Acumulada ↑">827</td></tr>
+          <tr><td>20 – 22</td><td data-label="Marca de clase">21</td><td data-label="Frecuencia absoluta">182</td><td data-label="Frecuencia relativa">18,0 %</td><td data-label="Acumulada ↑">1.009</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note" style="border-top:none;padding-top:10px">
+      Rango = 10 años · Amplitud de clase = 2 años · 5 intervalos · N = 1.009.
+      Las frecuencias por clase se reconstruyeron a partir de las Figuras 2 y 3 del informe.
+    </p>
+  </section>
+
+  <section id="interpretacion">
+    <div class="sec-label">
+      <span class="sec-num">04</span>
+      <h2>Interpretación crítica</h2>
+    </div>
+
+    <div class="alert-box">
+      <ul class="alert-list">
+        <li><p>La mayor concentración aparece en las <strong>edades iniciales</strong> (12 a 14 años), justo cuando el desarrollo biológico es más sensible a una dieta o una rutina mal calibrada.</p></li>
+        <li><p>Las ojivas muestran que el fenómeno <strong>no se concentra en una sola edad</strong>: se extiende a lo largo de toda la etapa de formación identitaria y desarrollo biológico.</p></li>
+        <li><p>Combinado con el 63,3 % que consulta en aislamiento, el resultado es una <strong>dependencia tecnológica</strong> que vulnera la autonomía médica y la salud preventiva de la juventud.</p></li>
+      </ul>
+    </div>
+
+    <blockquote>
+      La IA puede procesar grandes cantidades de datos de manera rápida, lo que puede reducir
+      el tiempo necesario para obtener un diagnóstico.
+      <cite>— López Zúñiga y Rodríguez Zúñiga, 2024, p. 440</cite>
+    </blockquote>
+
+    <p style="margin-top:20px">
+      Esa velocidad es real y es la causa de su adopción masiva. Pero confiar ciegamente en la
+      velocidad computacional sin supervisión clínica conlleva el peligro de priorizar la
+      eficiencia cuantitativa por encima de la validez científica.
+    </p>
+  </section>
+
+  <div class="cta">
+    <h2>¿Y por qué falla cuando falla?</h2>
+    <p>La respuesta está en cómo el algoritmo procesa la diversidad real de los cuerpos. Lo explicamos con una lente.</p>
+    <div class="btn-row">
+      <a class="btn solid" href="lente.html">Ver la analogía óptica</a>
+      <a class="btn" href="sesgos.html">Leer sobre sesgos</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="disclaimer">
+      <p><strong>Aviso:</strong> esta página resume un informe educativo escolar. No es un servicio médico y no sustituye la consulta con un profesional de la salud.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="datos.html">Los datos</a>
+        <a href="lente.html">La lente</a>
+        <a href="sesgos.html">Sesgos y ética</a>
+        <a href="guia.html">Guía práctica</a>
+        <a href="proyecto.html">El proyecto</a>
+    </nav>
+    <p>Proyecto Colaborativo-Integral · Colegio Pureza de María, Managua · 11mo B · 2026</p>
+    <p class="refs">Fuentes: OMS · CEPAL/BID · UNESCO · ONU Mujeres · RAND/JAMA · Lanzagorta-Ortega et al. (2022) · Casacuberta (2024)</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
